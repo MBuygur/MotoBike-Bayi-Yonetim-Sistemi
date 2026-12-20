@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MotoBike.AI/MotoBike.AI.csproj" />
+    <Project Path="src/MotoBike.Business/MotoBike.Business.csproj" />
+    <Project Path="src/MotoBike.DataAccess/MotoBike.DataAccess.csproj" />
+    <Project Path="src/MotoBike.Entities/MotoBike.Entities.csproj" />
+    <Project Path="src/MotoBike.UI/MotoBike.UI.csproj" />
+  </Folder>
+</Solution>
