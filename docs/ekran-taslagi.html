@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotoBike Ekran Taslağı</title>
+<style>
+:root{--bg:#e9edf2;--win:#fff;--rib:#f3f5f8;--line:#d4d9e0;--txt:#1f2933;--mut:#66727f;--acc:#2b5797;--red:#c0392b;--redbg:#fdecea;--grn:#1e8449}
+body{margin:0;background:var(--bg);font:13px "Segoe UI",system-ui,sans-serif;color:var(--txt);padding:16px}
+.win{max-width:1150px;margin:auto;background:var(--win);border:1px solid #aab;box-shadow:0 6px 24px #0002}
+.title{background:var(--acc);color:#fff;padding:6px 10px;display:flex;justify-content:space-between}
+.tabs{display:flex;gap:2px;background:var(--rib);padding:4px 8px 0;border-bottom:1px solid var(--line)}
+.tabs span{padding:5px 14px}.tabs .on{background:#fff;border:1px solid var(--line);border-bottom:none;color:var(--acc);font-weight:600}
+.ribbon{display:flex;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:6px;overflow-x:auto}
+.grp{border-right:1px solid var(--line);padding:0 10px;text-align:center}.grp .b{display:flex;gap:6px}
+.btn{width:62px;font-size:11px}.btn i{display:block;font-style:normal;font-size:22px}
+.grp small{color:var(--mut);font-size:10px}
+.body{display:grid;grid-template-columns:200px 1fr;min-height:430px}
+.nav{background:var(--rib);border-right:1px solid var(--line);padding:8px}
+.nav div{padding:6px 8px;border-radius:3px}.nav .on{background:#dbe5f3;color:var(--acc);font-weight:600}
+.nav h4{margin:10px 0 4px;font-size:11px;color:var(--mut);text-transform:uppercase}
+.main{padding:10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{border:1px solid var(--line);padding:8px}.card b{font-size:20px;display:block}.card span{color:var(--mut);font-size:11px}
+.warn b{color:var(--red)}
+.grid{border:1px solid var(--line);overflow-x:auto}
+.grid .gp{background:var(--rib);padding:4px 8px;color:var(--mut);font-size:11px;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px}th{background:#f7f8fa;text-align:left;font-weight:600;border-bottom:1px solid var(--line)}
+th,td{padding:5px 8px;border-right:1px solid #eef0f3}tr:nth-child(even) td{background:#fafbfc}
+tr.krit td{background:var(--redbg)!important}.tag{font-size:11px;padding:1px 6px;border-radius:8px;background:#e8eef7;color:var(--acc)}
+.tag.r{background:var(--red);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);padding:8px}.box h3{margin:0 0 6px;font-size:13px;color:var(--acc)}
+.chk div{padding:2px 0}.ok{color:var(--grn)}.no{color:var(--red)}
+.ai{background:#f6f9fe}.ai p{margin:4px 0;font-size:12px}
+.status{background:var(--acc);color:#dfe8f5;padding:3px 10px;font-size:11px;display:flex;justify-content:space-between}
+.note{max-width:1150px;margin:10px auto;color:var(--mut);font-size:12px}
+@media(max-width:760px){.body{grid-template-columns:1fr}.nav{display:none}.cards{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="win">
+ <div class="title"><span>🏍️ MotoBike Bayi Yönetim Sistemi</span><span>— ☐ ✕</span></div>
+ <div class="tabs"><span class="on">Ana Sayfa</span><span>Satış</span><span>Stok</span><span>Yapay Zeka</span><span>Raporlar</span></div>
+ <div class="ribbon">
+  <div class="grp"><div class="b"><div class="btn"><i>➕</i>Yeni</div><div class="btn"><i>✏️</i>Düzenle</div><div class="btn"><i>🗑️</i>Sil</div></div><small>Kayıt</small></div>
+  <div class="grp"><div class="b"><div class="btn"><i>🧾</i>Satış Yap</div><div class="btn"><i>🔁</i>2. El Alış</div></div><small>İşlemler</small></div>
+  <div class="grp"><div class="b"><div class="btn"><i>📄</i>Satış Belgesi</div><div class="btn"><i>📊</i>Excel</div></div><small>Belge</small></div>
+  <div class="grp"><div class="b"><div class="btn"><i>✨</i>İlan Yaz</div><div class="btn"><i>💬</i>Öneri</div></div><small>Yapay Zeka</small></div>
+ </div>
+ <div class="body">
+  <div class="nav">
+   <h4>Katalog</h4><div class="on">🏍️ Modeller ve Stok</div><div>🔑 Araçlar (Şasi)</div>
+   <h4>İşlemler</h4><div>👤 Müşteriler</div><div>🧾 Satışlar</div><div>🔁 Alışlar</div>
+   <h4>Aksesuar</h4><div>🔧 Ürünler</div><div>📦 Stok Hareketleri</div>
+  </div>
+  <div class="main">
+   <div class="cards">
+    <div class="card"><b>10</b><span>Stoktaki araç</span></div>
+    <div class="card warn"><b>5</b><span>Kritik stoktaki model</span></div>
+    <div class="card warn"><b>2</b><span>Kritik aksesuar</span></div>
+    <div class="card"><b>38</b><span>Katalogdaki model</span></div>
+   </div>
+   <div class="grid">
+    <div class="gp">Gruplamak için sütun başlığını buraya sürükleyin · 🔍 Ara: <u>      </u></div>
+    <table><tr><th>Marka</th><th>Model</th><th>Tip</th><th>Özellik</th><th>Nakit ₺</th><th>Stok</th><th>Durum</th></tr>
+     <tr><td>CSN Motor</td><td>Blaze</td><td>Benzinli</td><td>124 cc · 6,8 kW</td><td>105.750</td><td>3</td><td><span class="tag">Yeterli</span></td></tr>
+     <tr class="krit"><td>CSN Motor</td><td>Dakar 150</td><td>Benzinli</td><td>149,6 cc · 9,5 kW</td><td>127.000</td><td>1</td><td><span class="tag r">Kritik</span></td></tr>
+     <tr class="krit"><td>CSN Motor</td><td>Confident Pro</td><td>Elektrikli Moto</td><td>2500 W · 49 km</td><td>135.000</td><td>1</td><td><span class="tag r">Kritik</span></td></tr>
+     <tr class="krit"><td>CSN Motor</td><td>Worker</td><td>Elektrikli Moto</td><td>1200 W · 72 km · 3 teker</td><td>106.000</td><td>1</td><td><span class="tag r">Kritik</span></td></tr>
+     <tr><td>Strada</td><td>E-Lite</td><td>E-Bisiklet</td><td>28 jant · 250 W · 13 Ah</td><td>56.270</td><td>2</td><td><span class="tag">Yeterli</span></td></tr>
+     <tr class="krit"><td>Strada</td><td>E-Bro</td><td>E-Bisiklet</td><td>20 jant · 250 W · katlanır</td><td>39.970</td><td>1</td><td><span class="tag r">Kritik</span></td></tr>
+    </table>
+   </div>
+   <div class="row2">
+    <div class="box chk"><h3>📋 Satış #24 – Evrak Kontrolü (CSN Blaze)</h3>
+     <div class="ok">☑ Kimlik fotokopisi</div><div class="ok">☑ Fatura</div><div class="ok">☑ Garanti belgesi</div>
+     <div class="no">☐ Trafik sigortası</div><div class="no">☐ Tescil / plaka</div>
+     <div style="color:var(--mut);font-size:11px;margin-top:4px">Liste araç tipine göre otomatik gelir. E-bisiklette (250 W) sigorta ve plaka istenmez.</div></div>
+    <div class="box ai"><h3>✨ Yapay Zeka – Müşteriye Öneri</h3>
+     <p><b>Müşteri:</b> "Ehliyetim yok, şehir içi işe gidip geleceğim, bütçem 60 bin."</p>
+     <p><b>Asistan:</b> Ehliyet ve plaka gerektirmeyen 250 W modeller uygun: <b>Strada E-Lite</b> (56.270 ₺, 28 jant, şehir tipi) veya katlanabilir <b>E-Rapido</b> (35.600 ₺). Stokta E-Lite 2 adet var.</p></div>
+   </div>
+  </div>
+ </div>
+ <div class="status"><span>Bağlı: localhost / MotoBikeDB</span><span>Kullanıcı: Bayi · 24.12.2026</span></div>
+</div>
+<p class="note">Taslak görünümdür. Gerçek uygulama DevExpress bileşenleriyle (RibbonControl, GridControl, NavBar, XtraReports) yapılacak; veriler veritabanındaki başlangıç verisinden alınmıştır.</p>
+</body></html>

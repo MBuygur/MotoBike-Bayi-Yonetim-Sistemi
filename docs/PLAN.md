@@ -21,33 +21,33 @@ Tedarikçiler: **CSN Motor** (benzinli ve elektrikli motosiklet), **Strada Mobil
 - [x] `MotoBikeContext`, ilişkiler, benzersiz alanlar
 - [x] Başlangıç verisi: CSN ve Strada modelleri, aksesuarlar, örnek stok
 - [x] İlk migration ve `MotoBikeDB` veritabanının oluşturulması
-- [ ] DevExpress Unified Installer (öğrenci yapacak: kayıt ve lisans)
-- [ ] GitHub reposunun oluşturulması
+- [x] DevExpress Unified Installer
+- [x] GitHub reposunun oluşturulması
 
 ### 2. Gün — Pazartesi 21 Aralık: Veri erişimi, iş katmanı, ana form
-- [ ] `IRepository<T>` ve `EfRepository<T>` (generic CRUD)
-- [ ] Servisler: `ModelService`, `AracService`, `MusteriService`, `UrunService` (doğrulama ve iş kuralları)
-- [ ] Ana form: DevExpress Ribbon menü, sekmeli (tabbed) MDI yapı
-- [ ] Model kataloğu ve araç stoku ekranı (GridControl, model bazlı stok sayısı, kritik stok vurgusu)
-- [ ] Müşteri ekranı (CRUD)
+- [x] `IRepository<T>` ve `EfRepository<T>` (generic CRUD)
+- [x] Servisler: `KatalogServisi`, `AracServisi`, `MusteriServisi`, `UrunServisi` (doğrulama ve iş kuralları)
+- [x] Ana form: DevExpress Ribbon menü, AccordionControl sol menü
+- [x] Model kataloğu ve araç stoku ekranı (GridControl, model bazlı stok sayısı, kritik stok vurgusu)
+- [x] Müşteri ekranı (CRUD)
 
 ### 3. Gün — Salı 22 Aralık: Satış, alış, stok
-- [ ] Satış ekranı: araç ve müşteri seçimi, ödeme tipi, araç durumunun "Satıldı" olması
-- [ ] Evrak kontrol listesi: `GerekliEvraklar()` ile tipe göre otomatik oluşturma
-- [ ] 2. el alış ekranı: aracın stoğa girmesi
-- [ ] Aksesuar/parça ekranı ve stok giriş/çıkış hareketleri
-- [ ] Kritik stok uyarı listesi
+- [x] Satış ekranı: araç ve müşteri seçimi, ödeme tipi, araç durumunun "Satıldı" olması
+- [x] Evrak kontrol listesi: `GerekliEvraklar()` ile tipe göre otomatik oluşturma
+- [x] 2. el alış ekranı: aracın stoğa girmesi
+- [x] Aksesuar/parça ekranı ve stok giriş/çıkış hareketleri
+- [x] Kritik stok uyarı listesi
 
 ### 4. Gün — Çarşamba 23 Aralık: Yapay zeka ve belgeler
-- [ ] `IAIService` ve sağlayıcı sınıfı (Gemini veya Ollama)
-- [ ] İlan metni oluşturucu, müşteriye model önerisi, stok asistanı
-- [ ] Satış belgesi ve teslim tutanağı raporu (XtraReports, PDF)
-- [ ] Excel'e aktarma, özet paneli (zaman kalırsa)
+- [x] `IAIService` ve sağlayıcı sınıfı (Gemini veya Ollama)
+- [x] İlan metni oluşturucu, müşteriye model önerisi, stok asistanı
+- [x] Satış belgesi ve teslim tutanağı raporu (XtraReports, PDF)
+- [x] Excel'e aktarma, özet paneli
 
 ### 5. Gün — Perşembe 24 Aralık: Teslim
-- [ ] Uçtan uca test, hata düzeltmeleri
-- [ ] README: ekran görüntüleri ve kurulum adımları
-- [ ] Yazılı rapor: ER şeması, sınıf diyagramı, OOP kavramlarının yerleri, karşılaşılan zorluklar
+- [x] Uçtan uca test, hata düzeltmeleri
+- [x] README: ekran görüntüleri ve kurulum adımları
+- [x] Yazılı rapor: ER şeması, sınıf diyagramı, OOP kavramlarının yerleri, karşılaşılan zorluklar
 - [ ] Sunum provası ve teslim
 
 ## OOP Kavramlarının Karşılıkları
