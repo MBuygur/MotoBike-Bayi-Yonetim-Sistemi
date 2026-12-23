@@ -35,6 +35,7 @@ public class KatalogServisi(Func<MotoBikeContext> baglamOlustur) : CrudServisi<A
     {
         if (repo.VarMi(m => m.MarkaId == model.MarkaId && m.Ad == model.Ad && m.Id != model.Id))
             throw new IsKuraliException($"Bu markada '{model.Ad}' adında bir model zaten var.");
+        model.Marka = null!; // yalnızca MarkaId kaydedilsin
     }
 
     protected override void SilmeDogrula(AracModeli model, IRepository<AracModeli> repo) => Calistir(db =>

@@ -5,11 +5,17 @@ namespace MotoBike.Business;
 public record ModelStokSatiri(int Id, string Marka, string Model, string Tip, string Ozellik, decimal NakitFiyat,
     decimal? TaksitliFiyat, int Stok, int KritikStok, string Garanti)
 {
-    public bool Kritik => Stok <= KritikStok;
+    /// <summary>Stokta var ama kritik seviyede veya altında.</summary>
+    public bool Kritik => Stok > 0 && Stok <= KritikStok;
+
+    public string Durum => Stok == 0 ? "Stokta yok" : Kritik ? "Kritik" : "Yeterli";
 }
 
 public record AracSatiri(int Id, string Marka, string Model, string Tip, string SasiNo, string Renk, int ModelYili,
-    int Km, decimal SatisFiyati, string Durum, bool IkinciEl);
+    int Km, decimal SatisFiyati, string Durum, bool IkinciEl)
+{
+    public string Gorunen => $"{Marka} {Model} - {Renk} ({SasiNo})";
+}
 
 public record SatisSatiri(int Id, DateTime Tarih, string Musteri, string Arac, string SasiNo, decimal Tutar,
     string OdemeTipi, int EksikEvrak, string Aciklama);

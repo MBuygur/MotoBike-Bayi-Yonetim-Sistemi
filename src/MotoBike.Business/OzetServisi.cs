@@ -18,7 +18,7 @@ public class OzetServisi(Func<MotoBikeContext> baglamOlustur, KatalogServisi kat
             var buAy = db.Satislar.Where(s => s.Tarih >= ayBasi).Select(s => s.Tutar).ToList();
             return new OzetBilgisi(
                 StoktakiArac: modeller.Sum(m => m.Stok),
-                KritikModel: modeller.Count(m => m.Stok > 0 && m.Kritik),
+                KritikModel: modeller.Count(m => m.Kritik),
                 KritikUrun: urunler.Satirlar().Count(u => u.Kritik),
                 ModelSayisi: modeller.Count,
                 BuAySatisAdedi: buAy.Count,

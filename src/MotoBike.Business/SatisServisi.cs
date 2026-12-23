@@ -9,7 +9,7 @@ public class SatisServisi(Func<MotoBikeContext> baglamOlustur) : ServisBase(bagl
     public List<SatisSatiri> Satirlar() => Calistir(db =>
         TamSorgu(db).OrderByDescending(s => s.Tarih).AsEnumerable()
             .Select(s => new SatisSatiri(s.Id, s.Tarih, s.Musteri.AdSoyad, s.Arac.Model.TamAd, s.Arac.SasiNo, s.Tutar,
-                s.OdemeTipi.ToString(), s.Evraklar.Count(e => !e.TeslimAlindi), s.Aciklama ?? ""))
+                OdemeAdi(s.OdemeTipi), s.Evraklar.Count(e => !e.TeslimAlindi), s.Aciklama ?? ""))
             .ToList());
 
     /// <summary>Belgeler için satışı tüm ilişkileriyle getirir.</summary>
@@ -70,6 +70,12 @@ public class SatisServisi(Func<MotoBikeContext> baglamOlustur) : ServisBase(bagl
         db.Satislar.Remove(satis);
         db.SaveChanges();
     });
+
+    public static string OdemeAdi(OdemeTipi tip) => tip switch
+    {
+        OdemeTipi.KrediKarti => "Kredi kartı",
+        _ => tip.ToString()
+    };
 
     private static IQueryable<Satis> TamSorgu(MotoBikeContext db) => db.Satislar.AsNoTracking()
         .Include(s => s.Musteri)
