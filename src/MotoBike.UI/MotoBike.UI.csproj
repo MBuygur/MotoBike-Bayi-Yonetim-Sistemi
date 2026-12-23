@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\MotoBike.Entities\MotoBike.Entities.csproj" />
@@ -6,11 +6,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="DevExpress.Images" Version="26.2.3" />
     <PackageReference Include="DevExpress.Win" Version="26.2.3" />
+    <PackageReference Include="DevExpress.Win.Charts" Version="26.2.3" />
+    <PackageReference Include="DevExpress.Win.Reporting" Version="26.2.3" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
   </ItemGroup>
 
@@ -24,6 +28,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
   </PropertyGroup>
 
 </Project>
