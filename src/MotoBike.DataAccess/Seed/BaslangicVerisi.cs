@@ -69,14 +69,45 @@ internal static class BaslangicVerisi
         mb.Entity<Arac>().HasData(
             StoktakiArac(1, 2, "CSNBLZ26000101", "Kırmızı", 105_750),
             StoktakiArac(2, 2, "CSNBLZ26000102", "Siyah", 105_750),
-            StoktakiArac(3, 2, "CSNBLZ26000103", "Siyah", 105_750),
+            StoktakiArac(3, 2, "CSNBLZ26000103", "Siyah", 105_750, AracDurumu.Satildi),
             StoktakiArac(4, 5, "CSNDKR26000201", "Beyaz", 127_000),
             StoktakiArac(5, 7, "CSNKNO26000301", "Mavi", 55_000),
             StoktakiArac(6, 13, "CSNCFP26000401", "Gri", 135_000),
             StoktakiArac(7, 18, "CSNWRK26000501", "Beyaz", 106_000),
             StoktakiArac(8, 28, "STRLIT26000601", "Siyah", 56_270),
-            StoktakiArac(9, 28, "STRLIT26000602", "Beyaz", 56_270),
-            StoktakiArac(10, 32, "STRBRO26000701", "Turuncu", 39_970));
+            StoktakiArac(9, 28, "STRLIT26000602", "Beyaz", 56_270, AracDurumu.Satildi),
+            StoktakiArac(10, 32, "STRBRO26000701", "Turuncu", 39_970),
+            new Arac { Id = 11, ModelId = 7, SasiNo = "CSNKNO24009901", Renk = "Kırmızı", ModelYili = 2024, Km = 6_500,
+                AlisFiyati = 38_000, SatisFiyati = 44_000, IkinciEl = true });
+
+        // Örnek (kurgusal) müşteriler, satışlar ve alış: ekranların ve demonun boş görünmemesi için.
+        mb.Entity<Musteri>().HasData(
+            new Musteri { Id = 1, AdSoyad = "Ahmet Yılmaz", Telefon = "0555 000 00 01", Adres = "Örnek Mah. 1. Sok." },
+            new Musteri { Id = 2, AdSoyad = "Ayşe Demir", Telefon = "0555 000 00 02", Email = "ayse@ornek.com" },
+            new Musteri { Id = 3, AdSoyad = "Mehmet Kaya", Telefon = "0555 000 00 03" });
+
+        mb.Entity<Satis>().HasData(
+            new Satis { Id = 1, AracId = 3, MusteriId = 1, Tarih = new DateTime(2026, 12, 15, 11, 30, 0), Tutar = 105_750, OdemeTipi = OdemeTipi.Nakit },
+            new Satis { Id = 2, AracId = 9, MusteriId = 2, Tarih = new DateTime(2026, 12, 18, 15, 0, 0), Tutar = 56_270, OdemeTipi = OdemeTipi.KrediKarti });
+
+        mb.Entity<SatisEvrak>().HasData(
+            new SatisEvrak { SatisId = 1, EvrakTipiId = 1, TeslimAlindi = true },
+            new SatisEvrak { SatisId = 1, EvrakTipiId = 2, TeslimAlindi = true },
+            new SatisEvrak { SatisId = 1, EvrakTipiId = 3, TeslimAlindi = true },
+            new SatisEvrak { SatisId = 1, EvrakTipiId = 4, TeslimAlindi = true },
+            new SatisEvrak { SatisId = 1, EvrakTipiId = 5, TeslimAlindi = false },
+            new SatisEvrak { SatisId = 1, EvrakTipiId = 6, TeslimAlindi = false },
+            new SatisEvrak { SatisId = 2, EvrakTipiId = 1, TeslimAlindi = true },
+            new SatisEvrak { SatisId = 2, EvrakTipiId = 2, TeslimAlindi = true },
+            new SatisEvrak { SatisId = 2, EvrakTipiId = 3, TeslimAlindi = true },
+            new SatisEvrak { SatisId = 2, EvrakTipiId = 4, TeslimAlindi = true });
+
+        mb.Entity<Alis>().HasData(
+            new Alis { Id = 1, AracId = 11, MusteriId = 3, Tarih = new DateTime(2026, 12, 10, 10, 0, 0), Tutar = 38_000, Aciklama = "Takas, bakımlı." });
+
+        mb.Entity<StokHareketi>().HasData(
+            new StokHareketi { Id = 1, UrunId = 2, Tarih = new DateTime(2026, 12, 1, 9, 0, 0), Tip = StokHareketTipi.Giris, Adet = 10, Aciklama = "Strada siparişi" },
+            new StokHareketi { Id = 2, UrunId = 2, Tarih = new DateTime(2026, 12, 12, 14, 0, 0), Tip = StokHareketTipi.Cikis, Adet = 2, Aciklama = "Perakende satış" });
 
         mb.Entity<EvrakTipi>().HasData(
             new EvrakTipi { Id = 1, Ad = Evraklar.Kimlik },
@@ -124,8 +155,9 @@ internal static class BaslangicVerisi
         NakitFiyat = fiyat, TekerSayisi = teker, KritikStok = 1, Aciklama = aciklama
     };
 
-    private static Arac StoktakiArac(int id, int modelId, string sasiNo, string renk, decimal fiyat) => new()
+    private static Arac StoktakiArac(int id, int modelId, string sasiNo, string renk, decimal fiyat,
+        AracDurumu durum = AracDurumu.Stokta) => new()
     {
-        Id = id, ModelId = modelId, SasiNo = sasiNo, Renk = renk, ModelYili = 2026, SatisFiyati = fiyat
+        Id = id, ModelId = modelId, SasiNo = sasiNo, Renk = renk, ModelYili = 2026, SatisFiyati = fiyat, Durum = durum
     };
 }

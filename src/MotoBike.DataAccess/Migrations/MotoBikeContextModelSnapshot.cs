@@ -54,6 +54,17 @@ namespace MotoBike.DataAccess.Migrations
                     b.HasIndex("MusteriId");
 
                     b.ToTable("Alislar", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aciklama = "Takas, bakımlı.",
+                            AracId = 11,
+                            MusteriId = 3,
+                            Tarih = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tutar = 38000m
+                        });
                 });
 
             modelBuilder.Entity("MotoBike.Entities.Arac", b =>
@@ -140,7 +151,7 @@ namespace MotoBike.DataAccess.Migrations
                         new
                         {
                             Id = 3,
-                            Durum = "Stokta",
+                            Durum = "Satildi",
                             IkinciEl = false,
                             Km = 0,
                             ModelId = 2,
@@ -212,7 +223,7 @@ namespace MotoBike.DataAccess.Migrations
                         new
                         {
                             Id = 9,
-                            Durum = "Stokta",
+                            Durum = "Satildi",
                             IkinciEl = false,
                             Km = 0,
                             ModelId = 28,
@@ -232,6 +243,19 @@ namespace MotoBike.DataAccess.Migrations
                             Renk = "Turuncu",
                             SasiNo = "STRBRO26000701",
                             SatisFiyati = 39970m
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AlisFiyati = 38000m,
+                            Durum = "Stokta",
+                            IkinciEl = true,
+                            Km = 6500,
+                            ModelId = 7,
+                            ModelYili = 2024,
+                            Renk = "Kırmızı",
+                            SasiNo = "CSNKNO24009901",
+                            SatisFiyati = 44000m
                         });
                 });
 
@@ -468,6 +492,28 @@ namespace MotoBike.DataAccess.Migrations
                         .HasFilter("[TcKimlikNo] IS NOT NULL");
 
                     b.ToTable("Musteriler", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AdSoyad = "Ahmet Yılmaz",
+                            Adres = "Örnek Mah. 1. Sok.",
+                            Telefon = "0555 000 00 01"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AdSoyad = "Ayşe Demir",
+                            Email = "ayse@ornek.com",
+                            Telefon = "0555 000 00 02"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AdSoyad = "Mehmet Kaya",
+                            Telefon = "0555 000 00 03"
+                        });
                 });
 
             modelBuilder.Entity("MotoBike.Entities.Satis", b =>
@@ -507,6 +553,26 @@ namespace MotoBike.DataAccess.Migrations
                     b.HasIndex("MusteriId");
 
                     b.ToTable("Satislar", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AracId = 3,
+                            MusteriId = 1,
+                            OdemeTipi = "Nakit",
+                            Tarih = new DateTime(2026, 12, 15, 11, 30, 0, 0, DateTimeKind.Unspecified),
+                            Tutar = 105750m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AracId = 9,
+                            MusteriId = 2,
+                            OdemeTipi = "KrediKarti",
+                            Tarih = new DateTime(2026, 12, 18, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tutar = 56270m
+                        });
                 });
 
             modelBuilder.Entity("MotoBike.Entities.SatisEvrak", b =>
@@ -525,6 +591,68 @@ namespace MotoBike.DataAccess.Migrations
                     b.HasIndex("EvrakTipiId");
 
                     b.ToTable("SatisEvraklari", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            SatisId = 1,
+                            EvrakTipiId = 1,
+                            TeslimAlindi = true
+                        },
+                        new
+                        {
+                            SatisId = 1,
+                            EvrakTipiId = 2,
+                            TeslimAlindi = true
+                        },
+                        new
+                        {
+                            SatisId = 1,
+                            EvrakTipiId = 3,
+                            TeslimAlindi = true
+                        },
+                        new
+                        {
+                            SatisId = 1,
+                            EvrakTipiId = 4,
+                            TeslimAlindi = true
+                        },
+                        new
+                        {
+                            SatisId = 1,
+                            EvrakTipiId = 5,
+                            TeslimAlindi = false
+                        },
+                        new
+                        {
+                            SatisId = 1,
+                            EvrakTipiId = 6,
+                            TeslimAlindi = false
+                        },
+                        new
+                        {
+                            SatisId = 2,
+                            EvrakTipiId = 1,
+                            TeslimAlindi = true
+                        },
+                        new
+                        {
+                            SatisId = 2,
+                            EvrakTipiId = 2,
+                            TeslimAlindi = true
+                        },
+                        new
+                        {
+                            SatisId = 2,
+                            EvrakTipiId = 3,
+                            TeslimAlindi = true
+                        },
+                        new
+                        {
+                            SatisId = 2,
+                            EvrakTipiId = 4,
+                            TeslimAlindi = true
+                        });
                 });
 
             modelBuilder.Entity("MotoBike.Entities.StokHareketi", b =>
@@ -558,6 +686,26 @@ namespace MotoBike.DataAccess.Migrations
                     b.HasIndex("UrunId");
 
                     b.ToTable("StokHareketleri", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aciklama = "Strada siparişi",
+                            Adet = 10,
+                            Tarih = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tip = "Giris",
+                            UrunId = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Aciklama = "Perakende satış",
+                            Adet = 2,
+                            Tarih = new DateTime(2026, 12, 12, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            Tip = "Cikis",
+                            UrunId = 2
+                        });
                 });
 
             modelBuilder.Entity("MotoBike.Entities.Urun", b =>
